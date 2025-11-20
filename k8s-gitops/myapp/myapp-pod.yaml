@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myapp-fixed
+  namespace: default
+  annotations:
+    vault.hashicorp.com/agent-inject: "true"
+    vault.hashicorp.com/role: "demo"
+    vault.hashicorp.com/agent-inject-secret-token: "minikube/data/myapp"
+    vault.hashicorp.com/agent-inject-template-token: |
+      {{- with secret "minikube/data/myapp" -}}
+      {{ .Data.data.TOKEN | base64Decode }}
+      {{- end -}}
+    vault.hashicorp.com/agent-config: |
+      {
+        "vault": { "address": "http://vault-internal.vault.svc.cluster.local:8200" },
+        "exit_after_auth": true
+      }
+spec:
+  serviceAccountName: default
+  containers:
+  - name: myapp
+    image: busybox
+    command: ["sh", "-c", "while true; do echo 'Token:' $(cat /vault/secrets/token 2>/dev/null || echo 'not found'); sleep 30; done"]
