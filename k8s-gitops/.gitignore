@@ -1,0 +1,22 @@
+# Kubernetes
+*.log
+.DS_Store
+Thumbs.db
+
+# Helm
+charts/
+Chart.lock
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
